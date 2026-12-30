@@ -1,32 +1,55 @@
-# WhatsApp AI Agent
+# WhatsApp AI Agent (Gemini & ChatGPT)
 
-Automated WhatsApp customer-reply agent built with **Node.js**, **Baileys** (`@whiskeysockets/baileys`), and **Google Gemini** (`gemini-2.5-flash`).
+Multi-turn WhatsApp AI assistant built with **Node.js** and **Baileys** (`@whiskeysockets/baileys`) supporting **Google Gemini** and **OpenAI ChatGPT**. Reads incoming WhatsApp messages, preserves per-chat conversation history, and replies automatically.
+
+**Portfolio:** [brian-maroa-portfolio.vercel.app](https://brian-maroa-portfolio.vercel.app)
+
+---
 
 ## Features
 
-- QR-code terminal pairing (`qrcode-terminal`) with persistent multi-file session state (`useMultiFileAuthState`)
-- Per-sender conversation memory (`MAX_HISTORY = 10` exchanges) for contextual replies
-- Customizable assistant behavior via `prompt.txt`
-- Automatic reconnection handling for dropped sessions
+- **Dual AI Provider Support:** Configurable via environment variables (`AI_PROVIDER=gemini` or OpenAI).
+- **Multi-Turn Conversation Memory:** Tracks recent message history per sender (`src/memory.js`) for contextual responses.
+- **Persistent WhatsApp Session:** Multi-file Baileys auth (`useMultiFileAuthState`) with QR-code pairing via `qrcode-terminal`.
+- **Self-Reply Loop Guard:** Caches sent message IDs (`sentMessageIds`) to avoid infinite reply loops.
+
+---
 
 ## Tech Stack
 
-- Node.js
-- `@whiskeysockets/baileys`
-- `@google/generative-ai` (`gemini-2.5-flash`)
-- `dotenv`, `pino`, `qrcode-terminal`
+- **Runtime:** Node.js (ES Modules)
+- **WhatsApp Protocol:** `@whiskeysockets/baileys`
+- **AI SDK:** `openai` (compatible with Gemini & OpenAI endpoints)
+- **Utilities:** `dotenv`, `pino`, `qrcode-terminal`
 
-## Setup
+---
+
+## Project Structure
+
+```text
+src/
+├── index.js    # Baileys WhatsApp socket, QR pairing & message listener
+├── ai.js       # AI prompt & response generation
+├── config.js   # Environment configuration & validation
+└── memory.js   # Per-sender conversation history
+```
+
+---
+
+## Quick Start
 
 1. Install dependencies:
    ```bash
    npm install
    ```
-2. Create a `.env` file with your Gemini API key:
+2. Create a `.env` file and add your API key:
    ```env
-   GEMINI_API_KEY=your_gemini_api_key
+   AI_PROVIDER=gemini
+   GEMINI_API_KEY=your_gemini_key_here
+   GEMINI_MODEL=gemini-2.5-flash
    ```
-3. Start the agent and scan the QR code under **WhatsApp -> Linked Devices**:
+3. Start the agent:
    ```bash
    npm start
    ```
+4. Scan the terminal QR code on your phone (`WhatsApp -> Linked Devices -> Link a Device`).
