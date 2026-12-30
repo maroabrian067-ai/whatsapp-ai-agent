@@ -16,7 +16,7 @@
     "baileys",
     "bot"
   ],
-  "author": "",
+  "author": "Brian Maroa",
   "license": "ISC",
   "dependencies": {
     "@whiskeysockets/baileys": "^6.7.18",
